@@ -1,9 +1,20 @@
 import dotenv from "dotenv";
-
+import { app } from "./app.js";
 import connectDB from "./db/index.js";
 
 dotenv.config(
     { path: ".env" }
 );
 
-connectDB();
+const PORT = process.env.PORT || 8000;
+
+connectDB()
+.then(()=>{
+    app.listen(PORT,()=>{
+        console.log(`Server running on port ${PORT}`);
+    });
+})
+.catch(()=>{
+    console.error("Database connection failed:", error);
+    process.exit(1);
+});
